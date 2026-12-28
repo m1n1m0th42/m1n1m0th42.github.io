@@ -1,0 +1,154 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>m1n1m0th — I build the tools I use every day</title>
+<style>
+  :root{
+    --bg:#0b0d10; --panel:#12161b; --line:#232a33; --ink:#e8ecef;
+    --dim:#98a3ae; --accent:#c8f04a; --accent-dim:#8fa832;
+    --mono:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
+    --sans:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+  }
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--sans);
+       line-height:1.55;-webkit-font-smoothing:antialiased}
+  .wrap{max-width:940px;margin:0 auto;padding:64px 24px 96px}
+  header{border-bottom:1px solid var(--line);padding-bottom:32px;margin-bottom:48px}
+  .handle{font-family:var(--mono);color:var(--accent);font-size:14px;letter-spacing:.14em;
+          text-transform:uppercase}
+  h1{font-size:clamp(30px,5vw,46px);line-height:1.12;margin:14px 0 0;letter-spacing:-.02em}
+  h1 span{color:var(--dim)}
+  .lede{color:var(--dim);font-size:18px;max-width:660px;margin:18px 0 0}
+  .lede b{color:var(--ink);font-weight:600}
+  h2{font-family:var(--mono);font-size:12px;letter-spacing:.16em;text-transform:uppercase;
+     color:var(--dim);margin:56px 0 20px}
+  .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:16px}
+  .card{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:22px}
+  .card h3{margin:0 0 6px;font-size:17px;letter-spacing:-.01em}
+  .card .stack{font-family:var(--mono);font-size:11px;color:var(--accent-dim);
+               letter-spacing:.08em;text-transform:uppercase;margin-bottom:10px}
+  .card p{margin:0;color:var(--dim);font-size:14.5px}
+  .card .proof{display:inline-block;margin-top:14px;font-family:var(--mono);font-size:11.5px;
+               color:var(--ink);border:1px solid var(--line);border-radius:999px;
+               padding:4px 10px;text-decoration:none}
+  .card .proof:hover{border-color:var(--accent-dim);color:var(--accent)}
+  ul.plain{list-style:none;padding:0;margin:0;display:grid;gap:12px}
+  ul.plain li{padding-left:22px;position:relative;color:var(--dim);font-size:15px}
+  ul.plain li:before{content:"→";position:absolute;left:0;color:var(--accent)}
+  ul.plain li b{color:var(--ink);font-weight:600}
+  .false{color:var(--dim);font-size:15px;border-left:2px solid var(--line);padding-left:16px}
+  .false strong{color:var(--ink)}
+  .call{background:var(--panel);border:1px solid var(--line);border-radius:12px;
+        padding:24px;margin-top:8px}
+  .call p{margin:0 0 12px;color:var(--dim);font-size:15.5px}
+  .call p:last-child{margin:0}
+  .call b{color:var(--ink)}
+  footer{margin-top:64px;border-top:1px solid var(--line);padding-top:28px;
+         display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
+  footer a{color:var(--accent);text-decoration:none;font-family:var(--mono);font-size:14px}
+  footer .note{color:var(--dim);font-size:13px}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<header>
+  <div class="handle">m1n1m0th</div>
+  <h1>I build the tools I use every day, <span>then I keep using them.</span></h1>
+  <p class="lede"><b>Custom Minecraft systems, Obsidian plugins, and the agent plumbing behind a
+  phone client I use daily.</b> Everything here runs on my own machine and gets fixed when it
+  breaks, which is the only reason I trust any of it.</p>
+</header>
+
+<h2>What I build</h2>
+<div class="grid">
+
+  <div class="card">
+    <div class="stack">Java · Fabric · Mixins</div>
+    <h3>Apugli Fixer</h3>
+    <p>A compatibility shim written at the bytecode level so two Minecraft mods that both rewrite
+    the same classes load on 1.20.1 without crashing each other. Published and public.</p>
+    <a class="proof" href="https://github.com/m1n1m0th42/apugli-fixer">github.com/m1n1m0th42/apugli-fixer</a>
+  </div>
+
+  <div class="card">
+    <div class="stack">mcfunction · Java</div>
+    <h3>Datapacks</h3>
+    <p>HardLink, LagFixer, Dwergar, Draconius, CopperBot, plus an Origins species set. Systems
+    work: custom origins, server-side mechanics, and the harness that proves a datapack behaves
+    against fake players before it touches a live world.</p>
+    <a class="proof" href="#">private, in use on a live server</a>
+  </div>
+
+  <div class="card">
+    <div class="stack">Rust · Python · JavaScript</div>
+    <h3>Caduceus</h3>
+    <p>A phone client for the agent that runs my desktop. Two backends, a Python server and a Rust
+    bridge that took the hot path, both running on this box right now. It is the only UI I use to
+    reach my machine from anywhere.</p>
+    <a class="proof" href="#">private · python + rust · in daily use</a>
+  </div>
+
+  <div class="card">
+    <div class="stack">JavaScript · Obsidian API</div>
+    <h3>Quest Log</h3>
+    <p>An Obsidian plugin that treats tasks as quests: XP, levels, and skills computed from the
+    notes you already write, with no external service and nothing locked behind an account.
+    Version 1.0.0, public.</p>
+    <a class="proof" href="https://github.com/Mothball-Studios/Quest-Log">github.com/Mothball-Studios/Quest-Log</a>
+  </div>
+
+  <div class="card">
+    <div class="stack">JavaScript · YAML frontmatter</div>
+    <h3>Studio Suite</h3>
+    <p>A project and task board for Obsidian that reads vault frontmatter and writes everything
+    back to plain Markdown. Projects, milestones, and media tracking for a small studio, no
+    database, no lock-in. Ships as a plugin, not as a service.</p>
+    <a class="proof" href="#">private · shipped 2026-12-09</a>
+  </div>
+
+  <div class="card">
+    <div class="stack">Python · agents</div>
+    <h3>Hermes Agent</h3>
+    <p>Skills, plugins, and patches for the Hermes Agent stack running my box: memory, tool routing,
+    provider failover, and the sandboxing that keeps all of it from touching what it should not.
+    One of those pieces went upstream.</p>
+    <a class="proof" href="https://github.com/NousResearch/hermes-agent/pull/161476">merged PR #161476 · hermes-agent</a>
+  </div>
+
+</div>
+
+<h2>How I work</h2>
+<ul class="plain">
+  <li><b>Shipped beats clever.</b> Every project above is used by me daily, not a tutorial clone.</li>
+  <li><b>Tested before it touches you.</b> Datapacks get run against fake players. Patches get
+      verified from raw internals, not from the logs that agree with me.</li>
+  <li><b>Plain files, no lock-in.</b> Markdown, JSON, and git. If I disappear, you still own
+      all of it.</li>
+  <li><b>One person, direct.</b> No account manager. You talk to the person writing the code.</li>
+</ul>
+
+<h2>What this page is not</h2>
+<p class="false"><strong>There is no client list here yet.</strong> This is work I built for
+myself, which means you can read it, run it, and judge the code instead of a testimonial. If you
+want a reference, any of these repos is a better one than a phone number.</p>
+
+<h2>Start here</h2>
+<div class="call">
+  <p><b>Tell me what you are trying to build and what it has to do.</b> One paragraph is enough.
+  If it is a good fit I will tell you how long it takes. If it is not, I will say that too and
+  point you somewhere better.</p>
+  <p>Open to engineering roles and small contract jobs. Current work: agent tooling, Obsidian
+  plugins, and custom origins and datapacks.</p>
+</div>
+
+<footer>
+  <a href="mailto:m1n1m0th42@gmail.com">m1n1m0th42@gmail.com</a>
+  <div class="note">Phoenix, AZ &middot; github.com/m1n1m0th42</div>
+</footer>
+
+</div>
+</body>
+</html>
